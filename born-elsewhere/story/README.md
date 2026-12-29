@@ -1,18 +1,13 @@
-# 物語データの書き方
+# 台本の書き方
 
-1カ国 = 1ファイル。`COUNTRIES.<id> = {...}` を追加し、`index.html` に script を1行、`art.js` の `LAND` に風景を足すと、選択画面・留学先・移住先に自動で並びます。
+1行が1命令。上から順に進む。
 
-場面（scene）:
-
-- `t` 題名 / `b` 舞台（room, school, office, street）/ `w` 人影（baby, kid, teen, adult, elder を空白区切り）
-- `x` 本文。1要素 = 1タップ。`{n}` は主人公の名前。`['条件', '本文']` で条件つきの行になる
-- `c` 選択肢 `[文, 結果, 効果]`。判定つきは `[文, {k:'s', v:8, ok:[結果,効果], ng:[結果,効果]}]`
-- `n` 手帖に残る豆知識 `[見出し, 説明]`
-
-効果: `h`しあわせ `c`つながり `s`まなび `m`おかね `w`視野 `l`ことば に増減値（例 `h2 m-1`）。`+名前` でフラグ。`+partner` `+kid` は共通場面でも使う。
-
-フラグは国ごとに独立している（`partner` と `kid` だけは移住しても引き継ぐ）。
-
-条件: フラグ名 / `!フラグ名` / `#partner` `#kid`（この国で得た場合だけ） / `@im`（移民として暮らす）/ `@na`（生まれた国で暮らす）/ `@jp` など（その国の生まれ）
-
-場面キー: `birth child tween teen exam`（その国の生まれだけ）、`work love mid late`（住んでいる人全員。移民も通るので生まれを決めつけない）、`ab1`〜`ab4`（外国から来たとき）。
+- 地の文はそのまま書く。`{me}` は一人称、`{n}` は主人公の名前
+- せりふ: `n.smile せりふ`。人物は n凪 l ルアナ s朔 tトキ m由紀 jジョルジ、`i` は主人公、`x.名前` は立ち絵のない人。表情を省いて `n. せりふ` とすると立ち絵を出さない
+- 表情: normal smile laugh grin sad angry surprise shy cry think
+- 選択: `? 問い` のあとに `* [条件] 選択文|効果`、続く行がその先の展開、`;` で終わり。効果は `n+2`（好感度）やフラグ名
+- 分かれ道: `@if 条件` `@else` `@end`。条件は `フラグ` `!フラグ` `n>=5`
+- 目印と移動: `:名前` と `@go 名前`
+- 画面: `@bg 場所 時刻`（場所が変わると人物は退場）`@cg 名前` `@cg off` `@age kid|kid2|teen|adult` `@clear` `@hide n l` `@title 章|題`
+- 音: `@mus day|warm|sad|sea|fest|none` `@amb sea|cicada|crowd|water|none` `@sfx bell|chime|phone|knock|boom`
+- 手帖: `@tip キー`（`routes.js` の TIPS） / 結末: `@ending キー`（ENDS）
