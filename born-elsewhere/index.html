@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>タイルの裏の海</title>
+<meta name="claude:search" content="日本語のビジュアルノベル。瀬戸内の港町の銭湯に生まれた主人公が、漁師の娘の凪、ブラジルから来たルアナ、東京からの転校生の朔と育ち、七歳から二十五歳までを選択肢で進む。立ち絵と背景、四つの個別ルートと八つの結末、セーブ、音楽つき。異国に生まれて 日本編。visual novel, coming of age, Japan life story game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="海の町の、小さな銭湯に生まれた。タイルの裏に、封を切られていない手紙があった。選択肢で進むビジュアルノベル。">
+<meta name="theme-color" content="#1b2447">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Yuji+Syuku&display=swap">
+<link rel="stylesheet" href="vn.css">
+</head>
+<body>
+<main id="game">
+  <div id="stage"></div>
+  <div id="cast"></div>
+  <div id="card" hidden><p></p><h2></h2></div>
+  <div id="opts"></div>
+  <section id="box" hidden>
+    <p id="who"></p><p id="line" aria-live="polite"></p><i id="more"></i>
+    <nav><button id="bBack">戻る</button><button id="bLog">ログ</button><button id="bAuto" aria-pressed="false">自動</button><button id="bSkip" aria-pressed="false">早送り</button><button id="bSave">セーブ</button><button id="bMenu">メニュー</button></nav>
+  </section>
+  <div id="toast" role="status"></div>
+</main>
+<main id="title" hidden>
+  <div id="tbg"></div>
+  <div id="tcast"></div>
+  <header><p>異国に生まれて　日本編</p><h1>タイルの<br>裏の海</h1></header>
+  <nav id="tnav"></nav>
+</main>
+<main id="end" hidden></main>
+<dialog id="dlg"><div id="dbody"></div></dialog>
+<script>const SCRIPT=[];</script>
+<script src="story/ch1.js"></script>
+<script src="story/ch2.js"></script>
+<script src="story/ch3.js"></script>
+<script src="story/routes.js"></script>
+<script src="chars.js"></script>
+<script src="bg.js"></script>
+<script src="sound.js"></script>
+<script src="vn.js"></script>
+</body>
+</html>
